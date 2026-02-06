@@ -1,0 +1,48 @@
+# 그룹웨어 백엔드 공통 설정
+# DB 비밀번호는 환경변수 SPRING_DATASOURCE_PASSWORD 또는 application-local.yml 사용 (저장소에 커밋 금지)
+spring:
+  application:
+    name: groupware-back
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/groupware?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Seoul
+    username: hyunwoo
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        default_schema: groupware
+        dialect: org.hibernate.dialect.MySQLDialect
+    open-in-view: false
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:3025}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+
+server:
+  port: ${SERVER_PORT:8080}
+
+# 로컬 개발 시 ddl-auto를 update로 쓰려면 application-local.yml에서 오버라이드
+# spring.datasource.password, spring.jpa.hibernate.ddl-auto 등 설정

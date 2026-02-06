@@ -1,0 +1,18 @@
+# 로컬 개발용 설정 예시 (이 파일을 application-local.yml로 복사 후 사용)
+# application-local.yml은 .gitignore에 포함되어 저장소에 올라가지 않습니다.
+#
+# 아래 설정이면 DB에서 스키마(groupware)와 사용자만 만들어 두고,
+# 테이블은 Hibernate가 엔티티 기준으로 자동 생성·수정합니다. (별도 DDL 작업 불필요)
+#
+spring:
+  datasource:
+    password: 'tnldnsqlqjs1!'
+  jpa:
+    hibernate:
+      ddl-auto: update
+#
+# Redis 미사용 시 추가:
+# spring:
+#   autoconfigure:
+#     exclude:
+#       - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration

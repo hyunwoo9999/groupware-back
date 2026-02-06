@@ -1,0 +1,30 @@
+# Build
+/build
+!gradle/wrapper/gradle-wrapper.jar
+.gradle
+out
+
+# IDE
+.idea
+*.iml
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+*.swp
+*.swo
+*~
+
+# Env / secrets (절대 커밋 금지)
+.env
+.env.*
+!.env.example
+application-local.yml
+*-local.yml
+
+# Logs
+logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
